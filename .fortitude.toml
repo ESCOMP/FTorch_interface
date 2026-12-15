@@ -1,0 +1,11 @@
+[check]
+select = ["C","E","S","OB"]
+
+# Ignored rules and justification:
+#   C003: 'implicit none' missing 'external' - Fortran 2013 feature and we support older standards
+#   C132: 'default public` - Everything the interfaces export should be public
+ignore = ["C003","C132"]
+
+[check.complexity]
+# Bound to match call signature argument numbers from FTorch.
+max-args = 8
