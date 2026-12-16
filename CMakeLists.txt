@@ -16,13 +16,13 @@ if("${USE_FTORCH}" STREQUAL "ON")
   add_subdirectory(src)
   add_library(ftorch_wrapper SHARED  FTorch_cesm_interface.F90)
   target_link_libraries(ftorch_wrapper PRIVATE ftorch)
-  # The cpp file in this library will cause cmake to prefer the cxx compiler for the link step, we override and use fc
+  # The cpp file in this library will cause cmake to prefer the cxx compiler for the link step,
+  # we override and use fc
   set_target_properties(ftorch PROPERTIES
-    LINKER_LANGUAGE Fortran  
+    LINKER_LANGUAGE Fortran
   )
 else()
   message("Building FTorch wrapper only ${USE_FTORCH}")
   add_library(ftorch_wrapper SHARED  FTorch_cesm_interface.F90)
 endif()
-
 

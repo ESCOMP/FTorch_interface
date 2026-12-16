@@ -12,9 +12,11 @@ on:
     paths:
       - '.github/workflows/*.yml'
       - 'buildlib'
+      - 'CMakeLists.txt'
       - 'FTorch_cesm_interface.F90'
-      - 'fortitude.toml'
-      - 'ruff.toml'
+      - '.fortitude.toml'
+      - '.ruff.toml'
+      - '.cmake-format'
       - 'requirements.txt'
 
   # Allows you to run this workflow manually from the Actions tab
@@ -79,3 +81,8 @@ jobs:
       # Syntax-check the CIME build script
       - name: py_compile buildlib
         run: python -m py_compile buildlib
+
+      # Apply CMake linter, cmake-lint
+      # Configurable using the .cmake-lint file
+      - name: cmake-lint
+        run: cmake-lint CMakeLists.txt
