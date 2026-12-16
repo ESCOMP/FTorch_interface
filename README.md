@@ -105,3 +105,28 @@ This can be done from the case directory with:
 ```
 
 as required.
+
+## Contributing
+
+### Static analysis
+
+Changes are checked in CI with the following linters, configured by files in
+this repository:
+
+- **fortitude** (`.fortitude.toml`) lints both `USE_FTORCH` modes of
+  `FTorch_cesm_interface.F90` preprocessed with `gfortran -cpp -E`.
+- **ruff** (`.ruff.toml`) lints and formats `buildlib`.
+- **cmake-lint** (`.cmake-format`) lints `CMakeLists.txt`.
+
+To run the same checks locally from a Python virtual environment:
+
+```
+pip install -r requirements.txt
+gfortran -cpp -E -P FTorch_cesm_interface.F90 > ftorch_off.f90
+gfortran -cpp -E -P -DUSE_FTORCH FTorch_cesm_interface.F90 > ftorch_on.f90
+fortitude check ftorch_off.f90 ftorch_on.f90
+ruff check buildlib
+ruff format --diff buildlib
+python -m py_compile buildlib
+cmake-lint CMakeLists.txt
+```

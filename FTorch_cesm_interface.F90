@@ -1,15 +1,25 @@
 module FTorch_cesm_interface
+
 #ifdef USE_FTORCH
+
   use ftorch,         only: torch_kCPU, torch_tensor, torch_model, torch_tensor_from_array
   use ftorch,         only: torch_model_load, torch_model_forward, torch_delete
-#else
-  use shr_abort_mod, only : shr_abort_abort
+
   implicit none
+  public
+
+#else
+
+  use shr_abort_mod, only : shr_abort_abort
+
+  implicit none
+  public
+
   type :: torch_model
   end type torch_model
   type :: torch_tensor
   end type torch_tensor
-  integer, parameter :: torch_kCPU = 0 ! CPU device enum placeholder when FTorch is disabled
+  integer, parameter :: torch_kCPU = 0  ! CPU device enum placeholder when FTorch is disabled
   character(len=*), parameter :: message="ERROR: Using FTorch Interface without USE_FTORCH=TRUE"
 
   interface torch_tensor_from_array
@@ -77,5 +87,7 @@ contains
     type(torch_tensor), dimension(:), intent(inout) :: tensor_array
     call shr_abort_abort(message)
   end subroutine torch_tensor_array_delete
+
 #endif
+
 end module FTorch_cesm_interface
