@@ -115,6 +115,7 @@ this repository:
 
 - **fortitude** (`.fortitude.toml`) lints both `USE_FTORCH` modes of
   `FTorch_cesm_interface.F90` preprocessed with `gfortran -cpp -E`.
+- **ruff** (`ruff.toml`) lints and formats `buildlib`.
 
 To run the same checks locally from a Python virtual environment:
 
@@ -123,4 +124,7 @@ pip install -r requirements.txt
 gfortran -cpp -E -P FTorch_cesm_interface.F90 > ftorch_off.f90
 gfortran -cpp -E -P -DUSE_FTORCH FTorch_cesm_interface.F90 > ftorch_on.f90
 fortitude check ftorch_off.f90 ftorch_on.f90
+ruff check buildlib
+ruff format --diff buildlib
+python -m py_compile buildlib
 ```

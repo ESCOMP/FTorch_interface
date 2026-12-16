@@ -11,8 +11,10 @@ on:
   pull_request:
     paths:
       - '.github/workflows/*.yml'
+      - 'buildlib'
       - 'FTorch_cesm_interface.F90'
       - 'fortitude.toml'
+      - 'ruff.toml'
       - 'requirements.txt'
 
   # Allows you to run this workflow manually from the Actions tab
@@ -62,6 +64,18 @@ jobs:
       # Configurable using the fortitude.toml file
       - name: fortitude
         run: |
-          gfortran -cpp -E -P FTorch_cesm_interface.F90 > /tmp/ftorch_interface_off.f90
-          gfortran -cpp -E -P -DUSE_FTORCH FTorch_cesm_interface.F90 > /tmp/ftorch_interface_on.f90
-          fortitude check /tmp/ftorch_interface_off.f90 /tmp/ftorch_interface_on.f90
+          gfortran -cpp -E -P FTorch_cesm_interface.F90 > ftorch_interface_off.f90
+          gfortran -cpp -E -P -DUSE_FTORCH FTorch_cesm_interface.F90 > ftorch_interface_on.f90
+          fortitude check ftorch_interface_off.f90
+          fortitude check ftorch_interface_on.f90
+
+      # Apply Python linter and formatter, ruff
+      # Configurable using the ruff.toml file
+      - name: ruff
+        run: |
+          ruff check buildlib
+          ruff format --diff buildlib
+
+      # Syntax-check the CIME build script
+      - name: py_compile buildlib
+        run: python -m py_compile buildlib

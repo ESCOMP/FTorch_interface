@@ -1,0 +1,10 @@
+[lint]
+# Reasonably lenient selection for the CIME build script.
+select = ["PL", "I", "ICN", "E", "W", "FLY", "RUF",
+          "S", "B", "A", "PIE", "Q", "RSE", "SIM"]
+
+# Ignored rules and justification:
+#   E401: multiple imports on one line - CIME script style
+#   E402: module-level import not at top of file - CIME scripts append to sys.path
+#         before importing CIME
+ignore = ["E401", "E402"]
